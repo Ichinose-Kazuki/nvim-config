@@ -89,6 +89,11 @@ in
         margin = { horizontal = 0 },
       },
       render = function(props)
+        -- Hide the label while a floating window has focus so it does not
+        -- remain on top of the floating window.
+        if vim.api.nvim_win_get_config(0).relative ~= "" then
+          return nil
+        end
         local filename = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(props.buf), ":t")
         if filename == "" then filename = "[No Name]" end
         local modified = vim.bo[props.buf].modified

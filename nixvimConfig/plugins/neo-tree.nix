@@ -138,16 +138,25 @@ lib.mkMerge [
         float = {
           override.__raw = ''
             function(conf)
-              local ok, nnp = pcall(require, "no-neck-pain")
-              if ok and nnp.options then
-                local max_w = nnp.options.width
-                if conf.width > max_w then
-                  conf.width = max_w
+              -- no-neck-pain exposes its merged options through a global.
+              local nnp = _G.NoNeckPain and _G.NoNeckPain.config
+              if nnp and type(nnp.width) == "number" then
+                if conf.width > nnp.width then
+                  conf.width = nnp.width
                 end
                 conf.col = math.floor(
                   (vim.o.columns - conf.width) / 2
                 )
               end
+
+              -- Extend the float from just below the tabline to the bottom
+              -- of the editor so no buffer line shows around it.
+              local tabline_shown = vim.o.showtabline == 2
+                or (vim.o.showtabline == 1 and #vim.api.nvim_list_tabpages() > 1)
+              local border_rows = (conf.border ~= nil and conf.border ~= "none") and 2 or 0
+              conf.row = tabline_shown and 1 or 0
+              conf.height = require("oil.layout").get_editor_height() - border_rows
+
               return conf
             end
           '';
