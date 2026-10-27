@@ -138,6 +138,19 @@ lib.mkMerge [
         float = {
           override.__raw = ''
             function(conf)
+              -- A top-anchored float such as zen mode covers the tabline.
+              -- Fill that float instead so the buffer does not show around oil.
+              local cur = vim.api.nvim_get_current_win()
+              local cur_cfg = vim.api.nvim_win_get_config(cur)
+              local cur_pos = vim.api.nvim_win_get_position(cur)
+              if cur_cfg.relative ~= "" and cur_pos[1] == 0 then
+                conf.row = cur_pos[1]
+                conf.col = cur_pos[2]
+                conf.width = vim.api.nvim_win_get_width(cur)
+                conf.height = vim.api.nvim_win_get_height(cur)
+                return conf
+              end
+
               -- no-neck-pain exposes its merged options through a global.
               local nnp = _G.NoNeckPain and _G.NoNeckPain.config
               if nnp and type(nnp.width) == "number" then
