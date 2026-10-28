@@ -1,4 +1,21 @@
 { lib, myNvimCfg, ... }:
+let
+  mkZenKeymap = mode: key: {
+    inherit mode key;
+    action.__raw = ''
+      function()
+        if vim.bo.filetype == "oil" then
+          require("oil").close()
+        end
+        vim.cmd("ZenMode")
+      end
+    '';
+    options = {
+      silent = true;
+      desc = "Toggle zen mode";
+    };
+  };
+in
 lib.mkIf myNvimCfg.plugins.zen.enable {
   plugins.zen-mode = {
     enable = true;
@@ -28,26 +45,10 @@ lib.mkIf myNvimCfg.plugins.zen.enable {
   };
 
   keymaps = [
-    {
-      mode = "n";
-      key = "<leader>z";
-      action = ":ZenMode<CR>";
-      options = {
-        silent = true;
-        desc = "Toggle zen mode";
-      };
-    }
-    {
-      mode = [
-        "n"
-        "i"
-      ];
-      key = "<C-z>";
-      action = ":ZenMode<CR>";
-      options = {
-        silent = true;
-        desc = "Toggle zen mode";
-      };
-    }
+    (mkZenKeymap "n" "<leader>z")
+    (mkZenKeymap [
+      "n"
+      "i"
+    ] "<C-z>")
   ];
 }
