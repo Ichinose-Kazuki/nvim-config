@@ -138,37 +138,17 @@ lib.mkMerge [
         float = {
           override.__raw = ''
             function(conf)
-              -- A top-anchored float such as zen mode covers the tabline.
-              -- Fill that float instead so the buffer does not show around oil.
+              -- Cover the current window so the underlying buffer never shows
+              -- around the file list, even when the editor is itself floating.
               local cur = vim.api.nvim_get_current_win()
-              local cur_cfg = vim.api.nvim_win_get_config(cur)
               local cur_pos = vim.api.nvim_win_get_position(cur)
-              if cur_cfg.relative ~= "" and cur_pos[1] == 0 then
-                conf.row = cur_pos[1]
-                conf.col = cur_pos[2]
-                conf.width = vim.api.nvim_win_get_width(cur)
-                conf.height = vim.api.nvim_win_get_height(cur)
-                return conf
-              end
+              local border = conf.border ~= nil and conf.border ~= "none"
+              local border_cells = border and 1 or 0
 
-              -- no-neck-pain exposes its merged options through a global.
-              local nnp = _G.NoNeckPain and _G.NoNeckPain.config
-              if nnp and type(nnp.width) == "number" then
-                if conf.width > nnp.width then
-                  conf.width = nnp.width
-                end
-                conf.col = math.floor(
-                  (vim.o.columns - conf.width) / 2
-                )
-              end
-
-              -- Extend the float from just below the tabline to the bottom
-              -- of the editor so no buffer line shows around it.
-              local tabline_shown = vim.o.showtabline == 2
-                or (vim.o.showtabline == 1 and #vim.api.nvim_list_tabpages() > 1)
-              local border_rows = (conf.border ~= nil and conf.border ~= "none") and 2 or 0
-              conf.row = tabline_shown and 1 or 0
-              conf.height = require("oil.layout").get_editor_height() - border_rows
+              conf.row = cur_pos[1] + border_cells
+              conf.col = cur_pos[2] + border_cells
+              conf.width = vim.api.nvim_win_get_width(cur) - 2 * border_cells
+              conf.height = vim.api.nvim_win_get_height(cur) - 2 * border_cells
 
               return conf
             end
