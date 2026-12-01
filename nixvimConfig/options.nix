@@ -31,6 +31,7 @@
     hlsearch = true;
     incsearch = true;
     undofile = true;
+    autoread = true;
     swapfile = false;
     backup = false;
     writebackup = false;

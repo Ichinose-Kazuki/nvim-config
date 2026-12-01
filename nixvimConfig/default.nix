@@ -1,6 +1,7 @@
 {
   imports = [
     ./options.nix
+    ./autocmds.nix
     ./clipboard.nix
     ./keymaps.nix
     ./colorscheme.nix
