@@ -5,6 +5,7 @@
     ./clipboard.nix
     ./keymaps.nix
     ./colorscheme.nix
+    ./vscode-modern.nix
     ./ex-command-palette.nix
     ./plugins/treesitter.nix
     ./plugins/lsp.nix

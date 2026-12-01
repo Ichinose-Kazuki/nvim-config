@@ -3,7 +3,7 @@ let
   scheme = myNvimCfg.colorscheme;
 in
 {
-  colorschemes.vscode = {
+  colorschemes.vscode-modern = {
     enable = scheme == "vscode";
     settings = {
       style = "dark";

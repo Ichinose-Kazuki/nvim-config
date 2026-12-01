@@ -7,6 +7,10 @@
       url = "github:nix-community/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    vscode-nvim-modern = {
+      url = "github:MartenBE/vscode.nvim-modern";
+      flake = false;
+    };
     nvim-scrollbar = {
       url = "github:petertriho/nvim-scrollbar";
       flake = false;

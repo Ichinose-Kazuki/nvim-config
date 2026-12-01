@@ -184,7 +184,8 @@
         "nixvim": "nixvim",
         "nvim-scrollbar": "nvim-scrollbar",
         "nvim-spectre": "nvim-spectre",
-        "telescope-live-grep-args": "telescope-live-grep-args"
+        "telescope-live-grep-args": "telescope-live-grep-args",
+        "vscode-nvim-modern": "vscode-nvim-modern"
       }
     },
     "systems": {
@@ -232,6 +233,22 @@
       "original": {
         "owner": "nvim-telescope",
         "repo": "telescope-live-grep-args.nvim",
+        "type": "github"
+      }
+    },
+    "vscode-nvim-modern": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795965601,
+        "narHash": "sha256-/yMF4ipGJnDGF3rZRpJHMNzjQG/ubQ+gjBxcvU08yOE=",
+        "owner": "MartenBE",
+        "repo": "vscode.nvim-modern",
+        "rev": "df7b4009efec0bdf3a87951b8ed3958d5f28ffce",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MartenBE",
+        "repo": "vscode.nvim-modern",
         "type": "github"
       }
     }
