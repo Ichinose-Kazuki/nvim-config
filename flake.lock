@@ -71,22 +71,6 @@
         "type": "github"
       }
     },
-    "incline-nvim": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1778159739,
-        "narHash": "sha256-UIlrWiym/wO7olXX3W3HQBAuISzzKS4qp2/gprXnb0g=",
-        "owner": "b0o",
-        "repo": "incline.nvim",
-        "rev": "debd628e9395f7a9da57bdc31ce75ca6b40a880b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "b0o",
-        "repo": "incline.nvim",
-        "type": "github"
-      }
-    },
     "namu-nvim": {
       "flake": false,
       "locked": {
@@ -178,7 +162,6 @@
         "flake-utils": "flake-utils",
         "git-graph-nvim": "git-graph-nvim",
         "grug-far-nvim": "grug-far-nvim",
-        "incline-nvim": "incline-nvim",
         "namu-nvim": "namu-nvim",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",

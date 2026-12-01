@@ -23,10 +23,6 @@
       url = "github:isakbm/gitgraph.nvim";
       flake = false;
     };
-    incline-nvim = {
-      url = "github:b0o/incline.nvim";
-      flake = false;
-    };
     nvim-spectre = {
       url = "github:nvim-pack/nvim-spectre";
       flake = false;
